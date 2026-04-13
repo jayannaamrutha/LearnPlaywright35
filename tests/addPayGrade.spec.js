@@ -10,7 +10,8 @@ test('Verify User can Add PayGrade', async ({ page }) => {
     await page.locator("//span[normalize-space(text())='Job']").click()
     await page.locator("//a[normalize-space(text())='Pay Grades']").click()
     await page.locator("//button[contains(.,'Add')]").click()
-    await page.locator("//label[normalize-space(text())='Name']/following::input").fill(faker.finance.accountName())
+    //await page.locator("//label[normalize-space(text())='Name']/following::input").fill('Grade 1')
+    await page.locator("//label[normalize-space(text())='Name']/following::input").fill(faker.lorem.word())
     await page.locator("//button[@type='submit']").click()
     await expect(page.locator("(//hr[@aria-orientation='horizontal']/following-sibling::div)[2]")).toBeVisible();
     

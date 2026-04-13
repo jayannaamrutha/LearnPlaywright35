@@ -12,6 +12,7 @@ test('Verify User can Add Work Shift', async ({ page }) => {
     await page.locator("//span[normalize-space(text())='Job']").click()
     await page.locator("//a[normalize-space(text())='Work Shifts']").click()
     await page.locator("//button[contains(.,'Add')]").click()
+    //Wait until the Shift Name input field is visible before performing any action
     await page.locator("(//label[text()='Shift Name']/following::input)[1]").waitFor();
     await page.getByPlaceholder('hh:mm').first().fill('09:00')
     await page.getByPlaceholder('hh:mm').nth(1).fill('05:00')

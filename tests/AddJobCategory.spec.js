@@ -10,7 +10,8 @@ test('Verify User can Add Job Category', async ({ page }) => {
     await page.locator("//span[normalize-space(text())='Job']").click()
     await page.locator("//a[normalize-space(text())='Job Categories']").click()
     await page.locator("//button[contains(.,'Add')]").click()
-    await page.locator("//label[normalize-space(text())='Name']/following::input").fill(faker.word.noun())
+    //await page.locator("//label[normalize-space(text())='Name']/following::input").fill('IT')
+    await page.locator("//label[normalize-space(text())='Name']/following::input").fill(faker.lorem.word())
     //await page.waitForTimeout(4000)
     await page.locator("//button[@type='submit']").click()
     await expect(page.locator("body")).toBeVisible();
