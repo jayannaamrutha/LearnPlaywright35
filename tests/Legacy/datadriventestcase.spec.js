@@ -1,13 +1,15 @@
 import { test, expect } from '@playwright/test';
-const jobtitles={
-    title1:"SDET1",
-    title2:"Automation Test Engineer",
-    title3:"Sr Automation test Engineer",
-    title4:"QA Lead Automation"
-}
-for(let i in jobtitles){
+// const jobtitles={
+//     title1:"SDET1",
+//     title2:"Automation Test Engineer",
+//     title3:"Sr Automation test Engineer",
+//     title4:"QA Lead Automation"
+//}
+const jobtitles = ["sdet1", "Sdet 2", "sdet 3"]
+for(let element of jobtitles){
+// for(let i in jobtitles){
 
-    test('Verify User can Job title' + i, async ({ page }) => {
+    test('Verify User can Job title - '+ element, async ({ page }) => {
 
 
     
@@ -44,7 +46,7 @@ for(let i in jobtitles){
 
     // enter job title 
 
-    await page.locator("(//label[normalize-space(text())='Job Title']/following::input)[1]").fill(jobtitles[i])
+    await page.locator("(//label[normalize-space(text())='Job Title']/following::input)[1]").fill(element)
 
     await page.waitForTimeout(4000)
     // Enter Job description 
@@ -63,7 +65,7 @@ for(let i in jobtitles){
 
     await expect(page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList')
 
-})
+    })
 
 }
 
